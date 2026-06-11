@@ -1,0 +1,14 @@
+node_modules/
+dist/
+src-tauri/target/
+*.log
+.DS_Store
+
+# Local Claude Code settings
+.claude/settings.local.json
+
+# Mailbox runtime notes (protocol doc in mail/README.md is tracked)
+mail/toClaude.md
+mail/toComposer2.md
+mail/toLEFT.md
+mail/toRIGHT.md

@@ -1,0 +1,9 @@
+node_modules/
+target/
+.git/
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+secrets.*

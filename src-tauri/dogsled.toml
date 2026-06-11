@@ -1,0 +1,48 @@
+code_puppy_version = "0.0.550"
+
+[git]
+author_name = "Dogsled"
+author_email = "noreply@dogsled.local"
+
+[sessions]
+max_background = 10
+idle_eviction_minutes = 30
+
+[pty]
+output_batch_ms = 16
+output_batch_bytes = 4096
+
+[files]
+debounce_ms = 300
+
+# Each panel is a distinct "dog". `agent` = Code Puppy `-a`; `default_model` = `-m`.
+# Use short aliases from ~/.code_puppy/extra_models.json or full provider/model slugs.
+[panels.left]
+name = "Bear"
+agent = "code-puppy"
+emoji = "🐻"
+accent = "#cfa15c"
+default_model = "deepseek"
+
+[panels.right]
+name = "Scout"
+agent = "code-puppy"
+emoji = "🐕"
+accent = "#569cd6"
+default_model = "kimi"
+
+# Dropdown options (must be models Code Puppy knows — see `code-puppy /model` or extra_models.json).
+[[models]]
+id = "kimi"
+label = "Kimi K2.6"
+model = "kimi"
+
+[[models]]
+id = "claude"
+label = "Claude Opus 4.6"
+model = "claude"
+
+[[models]]
+id = "deepseek"
+label = "DeepSeek V4 Flash"
+model = "deepseek"
