@@ -12,3 +12,18 @@ mail/toClaude.md
 mail/toComposer2.md
 mail/toLEFT.md
 mail/toRIGHT.md
+
+# Secrets — never commit these (mirrors .dogsledignore patterns)
+.env
+.env.*
+*.pem
+*.key
+*.ppk
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+credentials.json
+secrets.*
+*_secret*
+*.secrets
