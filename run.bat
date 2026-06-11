@@ -45,7 +45,7 @@ if defined DOGSLED_CODE_PUPPY (
 ) else if defined DOGSLED_PYTHON (
     "%DOGSLED_PYTHON%" -m code_puppy --version >nul 2>&1 || (
         echo [ERROR] code-puppy module not found for %DOGSLED_PYTHON%
-        echo         Install with: pip install code-puppy==0.0.550
+        echo         Install with: uv tool install code-puppy==0.0.550  (or run via: uvx code-puppy -i)
         pause
         exit /b 1
     )
@@ -53,7 +53,7 @@ if defined DOGSLED_CODE_PUPPY (
 ) else (
     where code-puppy >nul 2>&1 || python -m code_puppy --version >nul 2>&1 || (
         echo [ERROR] code-puppy not found.
-        echo         Install with: pip install code-puppy==0.0.550
+        echo         Install with: uv tool install code-puppy==0.0.550  (or run via: uvx code-puppy -i)
         pause
         exit /b 1
     )

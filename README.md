@@ -8,7 +8,7 @@ Each side panel runs its own Code Puppy session backed by its own model. Pick th
 
 - Rust 1.77+
 - Node.js 22+
-- Python 3.11+ with `code-puppy==0.0.550` (`pip install code-puppy==0.0.550`)
+- [uv](https://docs.astral.sh/uv/) and `code-puppy` installed via `uv tool install code-puppy==0.0.550` (or run on demand with `uvx code-puppy -i`)
 - OpenRouter API key configured in Code Puppy
 
 ## Platforms

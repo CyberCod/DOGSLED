@@ -124,7 +124,7 @@ DOGSLED/
 ### Prereqs
 - Rust 1.77+
 - Node.js 22+
-- Python 3.11+ with `pip install code-puppy==0.0.550`
+- [uv](https://docs.astral.sh/uv/) + `code-puppy` (install: `uv tool install code-puppy==0.0.550`; or run ephemerally: `uvx code-puppy -i`). uv pulls a managed Python — no separate Python install needed.
 - OpenRouter API key (configured in Code Puppy, not Dogsled)
 
 ### Dev

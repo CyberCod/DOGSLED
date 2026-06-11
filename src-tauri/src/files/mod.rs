@@ -1,8 +1,8 @@
 use crate::models::{FileChangeKind, FileChangedEvent, FileConflictEvent};
 use anyhow::{bail, Context, Result};
 use notify::event::{ModifyKind, RemoveKind};
-use notify_debouncer_full::{new_debouncer, DebounceEventResult, Debouncer, FileIdMap};
-use notify::{EventKind, RecommendedWatcher, RecursiveMode};
+use notify_debouncer_full::{new_debouncer, DebounceEventResult};
+use notify::{EventKind, RecursiveMode};
 use parking_lot::Mutex;
 use std::collections::{HashMap, HashSet};
 use std::path::{Component, Path, PathBuf};
@@ -18,7 +18,9 @@ pub struct FileService {
     debounce_ms: u64,
     dirty_buffers: Arc<Mutex<HashSet<String>>>,
     suppressed: Arc<Mutex<HashMap<String, Instant>>>,
-    _debouncer: Option<Debouncer<RecommendedWatcher, FileIdMap>>,
+    // Type-erased: `new_debouncer`'s cache generic differs by platform
+    // (FileIdMap on Windows, NoCache on Linux). We only need to keep it alive.
+    _debouncer: Option<Box<dyn std::any::Any + Send + Sync>>,
 }
 
 impl FileService {
@@ -233,7 +235,7 @@ impl FileService {
             },
         )?;
         debouncer.watch(&workspace, RecursiveMode::Recursive)?;
-        self._debouncer = Some(debouncer);
+        self._debouncer = Some(Box::new(debouncer));
         Ok(())
     }
 }

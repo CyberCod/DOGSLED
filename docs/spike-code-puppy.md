@@ -2,7 +2,7 @@
 
 **Pinned version:** `0.0.550`  
 **Date:** 2026-06-08  
-**Install:** `pip install code-puppy==0.0.550` (or `uvx --from code-puppy==0.0.550 code-puppy` when uv available)
+**Install (official):** `uv tool install code-puppy==0.0.550` (persistent) or `uvx code-puppy -i` (ephemeral run). uv is the recommended method per the upstream README.
 
 ## 0a. CLI surface
 
